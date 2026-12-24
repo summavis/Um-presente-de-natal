@@ -687,6 +687,37 @@
         text-align: center;
       }
 
+      /* Botão discreto para baixar a carta final completa */
+      .download-letter {
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        z-index: 15;
+        border: 1px solid #ffe5a8;
+        border-radius: 999px;
+        background: rgba(255, 248, 236, 0.96);
+        color: #8e4b39;
+        padding: 9px 14px;
+        font: 700 12px Arial, sans-serif;
+        cursor: pointer;
+        box-shadow: 0 6px 20px #071f1a66;
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+        pointer-events: none;
+        transition:
+          opacity 0.35s,
+          transform 0.35s,
+          background 0.2s;
+      }
+      .download-letter.visible {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+      .download-letter:hover {
+        background: #fff;
+      }
+
       /* Mensagem final (única etapa com rolagem) */
       .final-note {
         font-size: 17px;
@@ -884,6 +915,8 @@
       </div>
     </div>
 
+    <button class="download-letter" id="downloadLetter" aria-label="Baixar a carta final completa">💌 Baixar carta completa</button>
+
     <script>
       const snow = document.getElementById("snow");
       for (let i = 0; i < 34; i++) {
@@ -915,6 +948,8 @@
       const lightboxClose = document.getElementById("lightboxClose"),
         lightboxDismiss = document.getElementById("lightboxDismiss"),
         saveFramed = document.getElementById("saveFramed");
+      const downloadLetter = document.getElementById("downloadLetter");
+      const downloadLetterLabel = downloadLetter.textContent;
       let framedSrc = "",
         framedName = "imagem-com-borda.png",
         lightboxOrigin = null;
@@ -955,7 +990,10 @@
         to.setAttribute("aria-hidden", "false");
         to.scrollTop = 0;
         current = name;
-        if (name === "ending") requestAnimationFrame(updateScrollCue);
+        requestAnimationFrame(() => {
+          updateScrollCue();
+          updateDownloadButton();
+        });
         setTimeout(() => {
           from.classList.remove("leaving");
           busy = false;
@@ -1036,9 +1074,19 @@
         const overflow = el.scrollHeight - el.clientHeight > 8;
         scrollCue.classList.toggle("hidden", !overflow || el.scrollTop + el.clientHeight >= el.scrollHeight - 24);
       }
-      stages.ending.addEventListener("scroll", updateScrollCue, { passive: true });
+      function updateDownloadButton() {
+        const el = stages.ending;
+        const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 24;
+        const show = current === "ending" && atEnd && !lightbox.classList.contains("open");
+        downloadLetter.classList.toggle("visible", show);
+      }
+      stages.ending.addEventListener("scroll", () => {
+        updateScrollCue();
+        updateDownloadButton();
+      }, { passive: true });
       window.addEventListener("resize", () => {
-        if (current === "ending") updateScrollCue();
+        updateScrollCue();
+        updateDownloadButton();
       });
 
       finishButton.addEventListener("click", () => {
@@ -1067,12 +1115,14 @@
         lightbox.classList.add("open");
         lightbox.setAttribute("aria-hidden", "false");
         lightboxClose.focus();
+        updateDownloadButton();
       }
       function closeLightbox() {
         if (!lightbox.classList.contains("open")) return;
         lightbox.classList.remove("open");
         lightbox.setAttribute("aria-hidden", "true");
         if (lightboxOrigin) lightboxOrigin.focus();
+        updateDownloadButton();
       }
       document.querySelectorAll(".note-photo, .final-photo").forEach((img) => {
         img.setAttribute("title", "Clique para ampliar");
@@ -1113,68 +1163,201 @@
         ctx.arcTo(x, y, x + w, y, r);
         ctx.closePath();
       }
+      function drawFramedPhoto(ctx, img, x, y, imgW, imgH) {
+        const ring = 2,
+          stripes = 7,
+          mat = 7,
+          radius = 16;
+        const bx = x + ring,
+          by = y + ring;
+        const bw = imgW + 2 * (stripes + mat),
+          bh = imgH + 2 * (stripes + mat);
+
+        // Borda em losangos natalinos
+        ctx.save();
+        roundRectPath(ctx, bx, by, bw, bh, radius);
+        ctx.clip();
+        ctx.fillStyle = "#fff8ec";
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.translate(bx + bw / 2, by + bh / 2);
+        ctx.rotate(-Math.PI / 4);
+        const span = Math.hypot(bw, bh),
+          band = 9,
+          colors = ["#b94f54", "#fff8ec", "#32765a", "#fff8ec"];
+        for (let pos = -span, i = 0; pos < span; pos += band, i++) {
+          ctx.fillStyle = colors[i % colors.length];
+          ctx.fillRect(pos, -span, band, span * 2);
+        }
+        ctx.restore();
+
+        // Moldura creme e foto
+        ctx.fillStyle = "#fff8ec";
+        roundRectPath(ctx, bx + stripes, by + stripes, bw - 2 * stripes, bh - 2 * stripes, radius - stripes);
+        ctx.fill();
+        ctx.drawImage(img, bx + stripes + mat, by + stripes + mat, imgW, imgH);
+
+        // Contorno dourado
+        ctx.strokeStyle = "#f2c879";
+        ctx.lineWidth = ring;
+        roundRectPath(ctx, bx - ring / 2, by - ring / 2, bw + ring, bh + ring, radius + ring / 2);
+        ctx.stroke();
+        return { w: bw + 2 * ring, h: bh + 2 * ring };
+      }
+      async function exportCanvas(canvas, filename) {
+        const blob = canvas.toBlob ? await new Promise((r) => canvas.toBlob(r, "image/png")) : null;
+        const url = blob ? URL.createObjectURL(blob) : canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (blob) setTimeout(() => URL.revokeObjectURL(url), 10000);
+      }
       async function saveFramedImage() {
         lightboxMsg.classList.add("hidden");
         try {
           const img = await loadImage(framedSrc);
-          const stripes = 7,
-            mat = 7,
-            ring = 2,
-            margin = 12,
-            radius = 16;
-          const bw = img.naturalWidth + 2 * (stripes + mat);
-          const bh = img.naturalHeight + 2 * (stripes + mat);
-          const x = ring + margin,
-            y = ring + margin;
+          const margin = 12,
+            frameW = img.naturalWidth + 2 * (7 + 7 + 2),
+            frameH = img.naturalHeight + 2 * (7 + 7 + 2);
           const canvas = document.createElement("canvas");
-          canvas.width = bw + 2 * x;
-          canvas.height = bh + 2 * y;
-          const ctx = canvas.getContext("2d");
-
-          // Borda em losangos natalinos
-          ctx.save();
-          roundRectPath(ctx, x, y, bw, bh, radius);
-          ctx.clip();
-          ctx.fillStyle = "#fff8ec";
-          ctx.fillRect(x, y, bw, bh);
-          ctx.translate(x + bw / 2, y + bh / 2);
-          ctx.rotate(-Math.PI / 4);
-          const span = Math.hypot(bw, bh),
-            band = 9,
-            colors = ["#b94f54", "#fff8ec", "#32765a", "#fff8ec"];
-          for (let pos = -span, i = 0; pos < span; pos += band, i++) {
-            ctx.fillStyle = colors[i % colors.length];
-            ctx.fillRect(pos, -span, band, span * 2);
-          }
-          ctx.restore();
-
-          // Moldura creme e foto
-          ctx.fillStyle = "#fff8ec";
-          roundRectPath(ctx, x + stripes, y + stripes, bw - 2 * stripes, bh - 2 * stripes, radius - stripes);
-          ctx.fill();
-          ctx.drawImage(img, x + stripes + mat, y + stripes + mat, img.naturalWidth, img.naturalHeight);
-
-          // Contorno dourado
-          ctx.strokeStyle = "#f2c879";
-          ctx.lineWidth = ring;
-          roundRectPath(ctx, x - ring / 2, y - ring / 2, bw + ring, bh + ring, radius + ring / 2);
-          ctx.stroke();
-
-          const blob = canvas.toBlob ? await new Promise((r) => canvas.toBlob(r, "image/png")) : null;
-          const url = blob ? URL.createObjectURL(blob) : canvas.toDataURL("image/png");
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = framedName;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          if (blob) setTimeout(() => URL.revokeObjectURL(url), 10000);
+          canvas.width = frameW + 2 * margin;
+          canvas.height = frameH + 2 * margin;
+          drawFramedPhoto(canvas.getContext("2d"), img, margin, margin, img.naturalWidth, img.naturalHeight);
+          await exportCanvas(canvas, framedName);
           showLightboxMsg("Salvo com a borda natalina! ❤️");
         } catch (err) {
           showLightboxMsg("Não foi possível salvar com a borda abrindo direto do computador. Abra o arquivo por um servidor local para habilitar o download. 💌");
         }
       }
       saveFramed.addEventListener("click", saveFramedImage);
+
+      /* Baixar a carta final completa (foto + texto + assinatura) */
+      function wrapText(ctx, text, maxWidth) {
+        const words = text.split(/\s+/),
+          lines = [];
+        let line = "";
+        for (const word of words) {
+          const test = line ? line + " " + word : word;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = word;
+          } else line = test;
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+      async function downloadFullLetter() {
+        downloadLetter.disabled = true;
+        downloadLetter.textContent = "Preparando… 💌";
+        try {
+          const img = (await preloadImage("imgs/final.jpg")) || (await loadImage("imgs/final.jpg"));
+          const W = 720,
+            pad = 52,
+            textW = W - 2 * pad,
+            headerH = 152;
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          const title = document.querySelector("#ending h2").textContent.trim();
+          const paragraphs = [...document.querySelectorAll("#ending .final-note p")].map((p) => p.textContent.trim());
+          const sigText = document
+            .querySelector("#ending .signature")
+            .innerHTML.replace(/<br\s*\/?>/gi, "\n")
+            .replace(/<[^>]*>/g, "");
+          const sigLines = sigText.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+          const bodyFont = '21px Georgia, "Times New Roman", serif';
+          ctx.font = bodyFont;
+          const lineH = 33,
+            paraGap = 16;
+          const wrapped = paragraphs.map((p) => wrapText(ctx, p, textW));
+          const textH = wrapped.reduce((s, lines) => s + lines.length * lineH + paraGap, 0);
+          const ratio = Math.min(280 / img.naturalWidth, 300 / img.naturalHeight);
+          const imgW = Math.round(img.naturalWidth * ratio),
+            imgH = Math.round(img.naturalHeight * ratio);
+          const frameW = imgW + 2 * (7 + 7 + 2),
+            frameH = imgH + 2 * (7 + 7 + 2);
+          const photoY = headerH + 26;
+          const textY = photoY + frameH + 30;
+          const sigY = textY + textH + 8;
+          const sigLineH = 32;
+          const H = Math.ceil(sigY + sigLines.length * sigLineH + 62);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = W * dpr;
+          canvas.height = H * dpr;
+          ctx.scale(dpr, dpr);
+
+          // Fundo creme e molduras
+          ctx.fillStyle = "#fff8ec";
+          roundRectPath(ctx, 0, 0, W, H, 24);
+          ctx.fill();
+          ctx.strokeStyle = "#f2c879";
+          ctx.lineWidth = 6;
+          roundRectPath(ctx, 3, 3, W - 6, H - 6, 22);
+          ctx.stroke();
+          ctx.strokeStyle = "#b94f54";
+          ctx.lineWidth = 1.5;
+          roundRectPath(ctx, 12, 12, W - 24, H - 24, 16);
+          ctx.stroke();
+
+          // Cabeçalho verde
+          ctx.save();
+          roundRectPath(ctx, 12, 12, W - 24, headerH - 12, 16);
+          ctx.clip();
+          const grad = ctx.createLinearGradient(0, 12, 0, headerH);
+          grad.addColorStop(0, "#356b59");
+          grad.addColorStop(1, "#17483d");
+          ctx.fillStyle = grad;
+          ctx.fillRect(12, 12, W - 24, headerH);
+          ctx.restore();
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#f2d89e";
+          ctx.font = "700 12px Arial, sans-serif";
+          ctx.fillText("UM ÚLTIMO RECADINHO", W / 2, 54);
+          ctx.fillStyle = "#fff8ec";
+          ctx.font = "normal 32px Georgia, serif";
+          ctx.fillText(title, W / 2, 112);
+
+          // Foto com a borda natalina
+          drawFramedPhoto(ctx, img, (W - frameW) / 2, photoY, imgW, imgH);
+
+          // Texto completo
+          ctx.textAlign = "left";
+          ctx.font = bodyFont;
+          ctx.fillStyle = "#29483d";
+          let y = textY;
+          for (const lines of wrapped) {
+            for (const line of lines) {
+              ctx.fillText(line, pad, y);
+              y += lineH;
+            }
+            y += paraGap;
+          }
+
+          // Assinatura e emojis
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#a64c50";
+          ctx.font = "italic 22px Georgia, serif";
+          y = sigY + 20;
+          for (const line of sigLines) {
+            ctx.fillText(line, W - pad, y);
+            y += sigLineH;
+          }
+          ctx.textAlign = "center";
+          ctx.font = "24px Arial, sans-serif";
+          ctx.fillText("☃️ 🎁 ⭐", W / 2, H - 28);
+
+          await exportCanvas(canvas, "carta-de-natal-completa.png");
+          downloadLetter.textContent = "Carta salva! ❤️";
+        } catch (err) {
+          downloadLetter.textContent = "Não deu para salvar 😕";
+        }
+        setTimeout(() => {
+          downloadLetter.textContent = downloadLetterLabel;
+          downloadLetter.disabled = false;
+        }, 2500);
+      }
+      downloadLetter.addEventListener("click", downloadFullLetter);
     </script>
   </body>
 </html>
