@@ -1,271 +1,1152 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173d35">
-<title>Uma surpresa de Natal ❤️</title>
-<style>
-:root{--green:#17483d;--deep:#10352e;--red:#b94f54;--cream:#fff8ec;--gold:#f2c879;--pink:#f5c9c9;--tree-scale:1}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;height:100vh;height:100dvh;overflow:hidden;color:#fff8ec;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(circle at 50% 0%,#356b59 0,#1b4a3d 42%,#10352e 100%)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:38px 38px}
-.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.snow i{position:absolute;top:-15px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) translateX(35px)}}
-main{position:relative;z-index:1;height:100%;width:min(100% - 28px,680px);margin:auto;padding:10px 0 8px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.masthead{flex:0 0 auto;margin-bottom:20px}
-.kicker{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f2d89e}
-h1{font-size:clamp(28px,8vw,48px);line-height:1.04;margin:6px 0 0;color:#fff8ec;font-weight:normal}
-.subtitle{font-size:17px;line-height:1.55;color:#f6e9d7;max-width:480px;margin:0 auto 24px}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173d35" />
+    <title>Uma surpresa de Natal ❤️</title>
+    <style>
+      :root {
+        --green: #17483d;
+        --deep: #10352e;
+        --red: #b94f54;
+        --cream: #fff8ec;
+        --gold: #f2c879;
+        --pink: #f5c9c9;
+        --tree-scale: 1;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        color: #fff8ec;
+        font-family: Calibri, Arial, sans-serif;
+        background: radial-gradient(circle at 50% 0%, #356b59 0, #1b4a3d 42%, #10352e 100%);
+      }
+      
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.18;
+        background-image: radial-gradient(#fff 1px, transparent 1.5px);
+        background-size: 38px 38px;
+      }
+      .snow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .snow i {
+        position: absolute;
+        top: -15px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #fff;
+        opacity: 0.8;
+        animation: fall linear infinite;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) translateX(35px);
+        }
+      }
+      main {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        width: min(100% - 28px, 680px);
+        margin: auto;
+        padding: 10px 0 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .masthead {
+        flex: 0 0 auto;
+        margin: 20px auto;
+      }
+      .kicker {
+        font:
+          700 11px/1.4 Arial,
+          sans-serif;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #f2d89e;
+      }
+      h1 {
+        font-size: clamp(28px, 8vw, 48px);
+        line-height: 1.04;
+        margin: 6px 0 0;
+        color: #fff8ec;
+        font-weight: normal;
+      }
+      .subtitle {
+        font-size: 17px;
+        line-height: 1.55;
+        color: #f6e9d7;
+        max-width: 480px;
+        margin: 0 auto 24px;
+      }
 
-/* Pilha de etapas: todas ocupam o mesmo espaço e se substituem com fade + movimento */
-.stage-stack{position:relative;flex:1;min-height:0;width:100%;display:grid;place-items:center}
-.stage{grid-area:1/1;width:100%;max-height:100%;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;opacity:0;transform:translateY(22px) scale(.96);visibility:hidden;pointer-events:none;transition:opacity .5s ease,transform .55s cubic-bezier(.22,.85,.3,1),visibility 0s linear .55s}
-.stage.active{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .5s ease,transform .55s cubic-bezier(.22,.85,.3,1),visibility 0s}
-.stage.leaving{transform:translateY(-18px) scale(.95)}
-#ending{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;justify-content:flex-start;padding:2px 2px 6px;scrollbar-width:thin;scrollbar-color:#f2c87966 transparent}
+      /* Pilha de etapas: todas ocupam o mesmo espaço e se substituem com fade + movimento */
+      .stage-stack {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: grid;
+        place-items: center;
+      }
+      .stage {
+        grid-area: 1/1;
+        width: 100%;
+        max-height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        justify-content: safe center;
+        opacity: 0;
+        transform: translateY(22px) scale(0.96);
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.5s ease,
+          transform 0.55s cubic-bezier(0.22, 0.85, 0.3, 1),
+          visibility 0s linear 0.55s;
+      }
+      .stage.active {
+        opacity: 1;
+        transform: none;
+        visibility: visible;
+        pointer-events: auto;
+        transition:
+          opacity 0.5s ease,
+          transform 0.55s cubic-bezier(0.22, 0.85, 0.3, 1),
+          visibility 0s;
+      }
+      .stage.leaving {
+        transform: translateY(-18px) scale(0.95);
+      }
+      #ending {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start;
+        padding: 2px 2px 6px;
+      }
+      /* Barra de rolagem fina e dourada em todas as áreas com scroll */
+      #ending,
+      .modal-card {
+        scrollbar-width: thin;
+        scrollbar-color: #f2c87966 transparent;
+      }
+      #ending::-webkit-scrollbar,
+      .modal-card::-webkit-scrollbar {
+        width: 6px;
+      }
+      #ending::-webkit-scrollbar-track,
+      .modal-card::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      #ending::-webkit-scrollbar-thumb,
+      .modal-card::-webkit-scrollbar-thumb {
+        background: #f2c87966;
+        border-radius: 999px;
+      }
+      #ending::-webkit-scrollbar-thumb:hover,
+      .modal-card::-webkit-scrollbar-thumb:hover {
+        background: #f2c879;
+      }
 
-.panel{flex-shrink:0;background:rgba(255,248,236,.97);color:#28443a;border:1px solid rgba(242,200,121,.8);border-radius:24px;padding:20px 18px;box-shadow:0 18px 55px #09251f66}
-.envelope-wrap{padding:0}
-.sparkle-top{font-size:30px;line-height:1}
-.envelope{width:190px;height:135px;margin:10px auto 14px;position:relative;cursor:pointer;border:0;background:transparent;display:block;filter:drop-shadow(0 10px 12px #17352c55);transition:transform .2s;perspective:650px}
-.envelope:hover{transform:translateY(-4px) rotate(-1deg)}
-.env-letter{position:absolute;left:18px;right:18px;top:24px;height:76px;background:#fff8ec;border-radius:6px;z-index:1;display:grid;place-items:center;color:#b94f54;font-size:22px;box-shadow:0 -2px 10px #0002;opacity:0;transform:translateY(0);transition:transform .42s cubic-bezier(.2,.8,.2,1) .28s,opacity .25s ease .28s}
-.env-base{position:absolute;inset:12px 0 0;background:#c65d60;border-radius:8px;z-index:0}
-.env-fold{position:absolute;inset:12px 0 auto;height:85px;background:#e17b76;clip-path:polygon(0 0,100% 0,50% 68%);transform-origin:top center;z-index:3;transition:transform .35s cubic-bezier(.3,.7,.2,1),z-index 0s linear .28s}
-.env-bottom{position:absolute;inset:auto 0 0;height:88px;background:#b94f54;clip-path:polygon(0 100%,50% 20%,100% 100%);z-index:2}
-.seal{position:absolute;left:50%;top:61px;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;background:#f2c879;color:#8e4b39;display:grid;place-items:center;font-size:19px;border:2px solid #ffe5a8;z-index:4;transition:transform .25s,opacity .25s}
-.envelope.opening{pointer-events:none}
-.envelope.opening .env-fold{transform:rotateX(180deg);z-index:0}
-.envelope.opening .env-letter{opacity:1;transform:translateY(-46px)}
-.envelope.opening .seal{transform:translateX(-50%) scale(.2);opacity:0}
-button{font:inherit}
-.primary,.small-btn{border:0;border-radius:999px;background:#b94f54;color:white;padding:13px 23px;font:700 14px Arial,sans-serif;cursor:pointer;box-shadow:0 5px 0 #84383d;transition:transform .15s,box-shadow .15s}
-.primary:active,.small-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #84383d}
-.hint{font:12px Arial,sans-serif;color:#8a7663;margin-top:10px}
-.hidden{display:none!important}
+      .panel {
+        flex-shrink: 0;
+        background: rgba(255, 248, 236, 0.97);
+        color: #28443a;
+        border: 1px solid rgba(242, 200, 121, 0.8);
+        border-radius: 24px;
+        padding: 20px 18px;
+        box-shadow: 0 18px 55px #09251f66;
+        margin-bottom: 20px;
+      }
+      .envelope-wrap {
+        padding: 0;
+      }
+      .sparkle-top {
+        font-size: 30px;
+        line-height: 1;
+      }
+      .envelope {
+        width: 190px;
+        height: 135px;
+        margin: 10px auto 14px;
+        position: relative;
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+        display: block;
+        filter: drop-shadow(0 10px 12px #17352c55);
+        transition: transform 0.2s;
+        perspective: 650px;
+      }
+      .envelope:hover {
+        transform: translateY(-4px) rotate(-1deg);
+      }
+      .env-letter {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        top: 24px;
+        height: 76px;
+        background: #fff8ec;
+        border-radius: 6px;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        color: #b94f54;
+        font-size: 22px;
+        box-shadow: 0 -2px 10px #0002;
+        opacity: 0;
+        transform: translateY(0);
+        transition:
+          transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s,
+          opacity 0.25s ease 0.28s;
+      }
+      .env-base {
+        position: absolute;
+        inset: 12px 0 0;
+        background: #c65d60;
+        border-radius: 8px;
+        z-index: 0;
+      }
+      .env-fold {
+        position: absolute;
+        inset: 12px 0 auto;
+        height: 85px;
+        background: #e17b76;
+        clip-path: polygon(0 0, 100% 0, 50% 68%);
+        transform-origin: top center;
+        z-index: 3;
+        transition:
+          transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+          z-index 0s linear 0.28s;
+      }
+      .env-bottom {
+        position: absolute;
+        inset: auto 0 0;
+        height: 88px;
+        background: #b94f54;
+        clip-path: polygon(0 100%, 50% 20%, 100% 100%);
+        z-index: 2;
+      }
+      .seal {
+        position: absolute;
+        left: 50%;
+        top: 61px;
+        transform: translateX(-50%);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #f2c879;
+        color: #8e4b39;
+        display: grid;
+        place-items: center;
+        font-size: 19px;
+        border: 2px solid #ffe5a8;
+        z-index: 4;
+        transition:
+          transform 0.25s,
+          opacity 0.25s;
+      }
+      .envelope.opening {
+        pointer-events: none;
+      }
+      .envelope.opening .env-fold {
+        transform: rotateX(180deg);
+        z-index: 0;
+      }
+      .envelope.opening .env-letter {
+        opacity: 1;
+        transform: translateY(-46px);
+      }
+      .envelope.opening .seal {
+        transform: translateX(-50%) scale(0.2);
+        opacity: 0;
+      }
+      button {
+        font: inherit;
+      }
+      .primary,
+      .small-btn {
+        border: 0;
+        border-radius: 999px;
+        background: #b94f54;
+        color: white;
+        padding: 13px 23px;
+        font:
+          700 14px Arial,
+          sans-serif;
+        cursor: pointer;
+        box-shadow: 0 5px 0 #84383d;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .primary:active,
+      .small-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 #84383d;
+      }
+      .hint {
+        font:
+          12px Arial,
+          sans-serif;
+        color: #8a7663;
+        margin-top: 10px;
+      }
+      .hidden {
+        display: none !important;
+      }
 
-.tree-area{padding-top:6px}
-.tree-wrap{height:calc(280px * var(--tree-scale));width:240px;margin:0 auto}
-.tree{position:relative;width:240px;height:280px;margin:0 auto;transform:scale(var(--tree-scale));transform-origin:top center}
-.tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #32765a;filter:drop-shadow(0 4px 0 #1c543f)}
-.t1{top:18px;--w:48px;--h:78px}.t2{top:65px;--w:82px;--h:100px}.t3{top:125px;--w:116px;--h:112px}
-.trunk{position:absolute;top:224px;left:50%;transform:translateX(-50%);width:30px;height:45px;background:#916044;border-radius:3px}
-.star{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:34px;color:#f5d47e;text-shadow:0 0 18px #f5d47e;z-index:9}
-.stage.active .ornament{animation:pop .45s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(.15s + var(--i) * .07s)}
-@keyframes pop{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}
-.ornament{position:absolute;z-index:2;width:36px;height:36px;border:2px solid #ffe9bb;border-radius:50%;display:grid;place-items:center;background:#c85e63;color:white;font:18px Arial,sans-serif;cursor:pointer;box-shadow:0 3px 8px #153c31aa;transition:transform .2s,background .3s}
-.ornament:hover{transform:scale(1.13)}
-.ornament.found{background:#438267}
-.o1{left:91px;top:74px;background:#d9a84f}.o2{left:54px;top:151px;background:#c85e63}.o3{right:49px;top:145px;background:#d9a84f}.o4{left:103px;top:190px;background:#c85e63}.o5{right:22px;top:202px;background:#d9a84f}
-.stage.celebrating .star{animation:starBurst .5s ease}
-@keyframes starBurst{50%{transform:translateX(-50%) scale(1.45);text-shadow:0 0 32px #fff2b0}}
-.tree-tip{font:13px Arial,sans-serif;color:#32765a;margin:6px auto 4px}
-.counter{font:12px Arial,sans-serif;color:#32765a;margin:0 0 10px}
-#finishButton{margin-bottom:2px}
+      .tree-area {
+        padding-top: 6px;
+      }
+      .tree-wrap {
+        height: calc(280px * var(--tree-scale));
+        width: 240px;
+        margin: 0 auto;
+      }
+      .tree {
+        position: relative;
+        width: 240px;
+        height: 280px;
+        margin: 0 auto;
+        transform: scale(var(--tree-scale));
+        transform-origin: top center;
+      }
+      .tier {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: var(--w) solid transparent;
+        border-right: var(--w) solid transparent;
+        border-bottom: var(--h) solid #32765a;
+        filter: drop-shadow(0 4px 0 #1c543f);
+      }
+      .t1 {
+        top: 18px;
+        --w: 48px;
+        --h: 78px;
+      }
+      .t2 {
+        top: 65px;
+        --w: 82px;
+        --h: 100px;
+      }
+      .t3 {
+        top: 125px;
+        --w: 116px;
+        --h: 112px;
+      }
+      .trunk {
+        position: absolute;
+        top: 224px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 30px;
+        height: 45px;
+        background: #916044;
+        border-radius: 3px;
+      }
+      .star {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 34px;
+        color: #f5d47e;
+        text-shadow: 0 0 18px #f5d47e;
+        z-index: 9;
+      }
+      .stage.active .ornament {
+        animation: pop 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+        animation-delay: calc(0.15s + var(--i) * 0.07s);
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.35);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .ornament {
+        position: absolute;
+        z-index: 2;
+        width: 36px;
+        height: 36px;
+        border: 2px solid #ffe9bb;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #c85e63;
+        color: white;
+        font:
+          18px Arial,
+          sans-serif;
+        cursor: pointer;
+        box-shadow: 0 3px 8px #153c31aa;
+        transition:
+          transform 0.2s,
+          background 0.3s;
+      }
+      .ornament:hover {
+        transform: scale(1.13);
+      }
+      .ornament.found {
+        background: #438267;
+      }
+      .o1 {
+        left: 91px;
+        top: 74px;
+        background: #d9a84f;
+      }
+      .o2 {
+        left: 54px;
+        top: 151px;
+        background: #c85e63;
+      }
+      .o3 {
+        right: 49px;
+        top: 145px;
+        background: #d9a84f;
+      }
+      .o4 {
+        left: 103px;
+        top: 190px;
+        background: #c85e63;
+      }
+      .o5 {
+        right: 22px;
+        top: 202px;
+        background: #d9a84f;
+      }
+      .stage.celebrating .star {
+        animation: starBurst 0.5s ease;
+      }
+      @keyframes starBurst {
+        50% {
+          transform: translateX(-50%) scale(1.45);
+          text-shadow: 0 0 32px #fff2b0;
+        }
+      }
+      .tree-tip {
+        font:
+          13px Arial,
+          sans-serif;
+        color: #32765a;
+        margin: 6px auto 4px;
+      }
+      .counter {
+        font:
+          12px Arial,
+          sans-serif;
+        color: #32765a;
+        margin: 0 0 10px;
+      }
+      #finishButton {
+        margin-bottom: 2px;
+      }
 
-/* Popup dos recadinhos */
-.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:rgba(8,30,25,.66);backdrop-filter:blur(5px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s linear .3s}
-.modal.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s,visibility 0s}
-.modal-card{position:relative;width:min(100%,420px);max-height:min(85vh,85dvh,520px);overflow-y:auto;background:#fff8ec;color:#29483d;border:1px solid #e9d4ad;border-radius:22px;padding:28px 24px 22px;box-shadow:0 24px 60px #071f1a77;transform:translateY(16px) scale(.94);transition:transform .35s cubic-bezier(.2,.9,.3,1);text-align: center;}
-.modal.open .modal-card{transform:none}
-.modal-icon{width:52px;height:52px;border-radius:50%;background:#c85e63;color:#fff;display:grid;place-items:center;font-size:24px;margin:0 auto 12px;border:2px solid #ffe9bb;box-shadow:0 4px 12px #153c3133}
-.tag{font:700 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b45b54}
-.modal-card h3{font:normal 25px Georgia,serif;margin:6px 0 10px;color:#a64c50}
-.modal-card p{font-size:17px;line-height:1.6;margin:0 0 20px}
-.modal-close{position:absolute;top:8px;right:10px;border:0;background:transparent;color:#8a7663;font:26px Arial,sans-serif;line-height:1;cursor:pointer;padding:4px 9px;border-radius:50%}
-.modal-close:hover{background:#f3e6d2}
+      /* Popup dos recadinhos */
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: rgba(8, 30, 25, 0.66);
+        backdrop-filter: blur(5px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.3s,
+          visibility 0s linear 0.3s;
+      }
+      .modal.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition:
+          opacity 0.3s,
+          visibility 0s;
+      }
+      .modal-card {
+        position: relative;
+        width: min(100%, 420px);
+        max-height: min(85vh, 85dvh, 600px);
+        overflow-y: auto;
+        background: #fff8ec;
+        color: #29483d;
+        border: 1px solid #e9d4ad;
+        border-radius: 22px;
+        padding: 28px 24px 22px;
+        box-shadow: 0 24px 60px #071f1a77;
+        transform: translateY(16px) scale(0.94);
+        transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+        text-align: center;
+      }
+      .modal.open .modal-card {
+        transform: none;
+      }
+      .note-photo,
+      .final-photo,
+      .lightbox-photo {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        margin: 0 auto 16px;
+        padding: 7px;
+        border: 7px solid transparent;
+        border-radius: 16px;
+        background:
+          linear-gradient(#fff8ec, #fff8ec) padding-box,
+          repeating-linear-gradient(45deg, #b94f54 0 9px, #fff8ec 9px 18px, #32765a 18px 27px, #fff8ec 27px 36px) border-box;
+        box-shadow:
+          0 0 0 2px #f2c879,
+          0 8px 22px #153c3122;
+      }
+      .note-photo,
+      .final-photo {
+        cursor: zoom-in;
+        transition: transform 0.2s;
+      }
+      .note-photo:hover,
+      .final-photo:hover {
+        transform: scale(1.02);
+      }
+      .note-photo {
+        max-height: 196px;
+      }
+      .final-photo {
+        max-height: 296px;
+        margin-bottom: 18px;
+      }
+      .modal-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #c85e63;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 24px;
+        margin: 0 auto 12px;
+        border: 2px solid #ffe9bb;
+        box-shadow: 0 4px 12px #153c3133;
+      }
+      .tag {
+        font:
+          700 10px Arial,
+          sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #b45b54;
+      }
+      .modal-card h3 {
+        font:
+          normal 25px Calibri, Arial, sans-serif;
+        margin: 6px 0 10px;
+        color: #a64c50;
+      }
+      .modal-card p {
+        font-size: 17px;
+        line-height: 1.6;
+        margin: 0 0 20px;
+      }
+      .modal-close {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        border: 0;
+        background: transparent;
+        color: #8a7663;
+        font:
+          26px Arial,
+          sans-serif;
+        line-height: 1;
+        cursor: pointer;
+        padding: 4px 9px;
+        border-radius: 50%;
+      }
+      .modal-close:hover {
+        background: #f3e6d2;
+      }
 
-/* Mensagem final (única etapa com rolagem) */
-.final-note{font-size:17px;line-height:1.65;text-align:left}
-.final-note p{margin:0 0 13px}
-.signature{text-align:right;color:#a64c50;font-size:20px;margin-top:20px}
-.scroll-cue{font:11px Arial,sans-serif;color:#8a7663;margin-top:10px}
-footer{flex:0 0 auto;font:11px Arial,sans-serif;color:#d4dfd4;opacity:.8;margin-top:4px}
+      /* Visualizador ampliado das imagens */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: rgba(6, 24, 20, 0.9);
+        backdrop-filter: blur(8px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.3s,
+          visibility 0s linear 0.3s;
+      }
+      .lightbox.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition:
+          opacity 0.3s,
+          visibility 0s;
+      }
+      .lightbox-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        max-width: 100%;
+        max-height: 100%;
+        transform: scale(0.94);
+        transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+      .lightbox.open .lightbox-inner {
+        transform: none;
+      }
+      .lightbox-photo {
+        max-width: min(92vw, 760px);
+        max-height: calc(100vh - 170px);
+        max-height: calc(100dvh - 170px);
+        margin: 0;
+        cursor: default;
+      }
+      .lightbox-close {
+        position: fixed;
+        top: 14px;
+        right: 16px;
+        border: 0;
+        background: rgba(255, 248, 236, 0.92);
+        color: #8e4b39;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font: 26px Arial, sans-serif;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 0 4px 14px #0004;
+      }
+      .lightbox-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .lightbox-dismiss {
+        background: #32765a;
+        box-shadow: 0 5px 0 #1e4c3a;
+      }
+      .lightbox-dismiss:active {
+        box-shadow: 0 2px 0 #1e4c3a;
+      }
+      .lightbox-msg {
+        font: 12px/1.5 Arial, sans-serif;
+        color: #f6e9d7;
+        max-width: 380px;
+        margin: 0;
+        text-align: center;
+      }
 
-@media(min-width:600px){h1{margin-top:10px}.panel{padding:26px 22px}}
-@media(max-height:760px){:root{--tree-scale:.88}.sparkle-top{font-size:24px}.envelope{transform:scale(.9);margin:4px auto 8px}.envelope:hover{transform:scale(.9) translateY(-4px) rotate(-1deg)}}
-@media(max-height:640px){:root{--tree-scale:.75}h1{font-size:clamp(24px,7vw,34px)}.panel{padding:14px 16px}.tree-tip{margin-top:2px}}
-@media(max-width:380px){:root{--tree-scale:.86}}
-@media(max-width:380px) and (max-height:740px){:root{--tree-scale:.78}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>
-</head>
-<body>
-<div class="snow" id="snow"></div>
-<main>
-  <header class="masthead">
-    <div class="kicker">um presente de Natal com todo carinho</div>
-    <h1>Para você,<br><span style="color:#f2c879">amorcomzao</span> ❤️</h1>
-    <!-- <p class="subtitle">Tem uma surpresinha esperando por você. Não precisa de senha, só de um toquinho. 🎄</p> -->
-  </header>
+      /* Mensagem final (única etapa com rolagem) */
+      .final-note {
+        font-size: 17px;
+        line-height: 1.65;
+        text-align: left;
+      }
+      .final-note p {
+        margin: 0 0 13px;
+      }
+      .signature {
+        text-align: right;
+        color: #a64c50;
+        font-size: 20px;
+        margin-top: 20px;
+      }
+      .scroll-cue {
+        font:
+          11px Arial,
+          sans-serif;
+        color: #8a7663;
+        margin-top: 10px;
+      }
+      footer {
+        flex: 0 0 auto;
+        font:
+          11px Arial,
+          sans-serif;
+        color: #d4dfd4;
+        opacity: 0.8;
+        margin-top: 4px;
+      }
 
-  <div class="stage-stack" id="stageStack">
-    <section class="stage active" id="intro" aria-label="Carta de Natal">
-      <div class="panel">
-        <div class="envelope-wrap">
-          <div class="sparkle-top">✨</div>
-          <button class="envelope" id="openEnvelope" aria-label="Abrir o envelope">
-            <span class="env-letter">♥</span><span class="env-base"></span><span class="env-fold"></span><span class="env-bottom"></span><span class="seal">♥</span>
-          </button>
-          <h2 style="font-weight:normal;font-size:25px;margin:4px 0 8px">Uma cartinha especial</h2>
-          <p style="font-size:15px;line-height:1.5;margin:0 auto 18px;max-width:390px">Preparei uma pequena árvore de Natal com alguns recadinhos. Clique nos enfeites para receber uma mensagem. ❤️</p>
-          <button class="primary" id="openButton">Abrir meu presente</button>
-          <!-- <div class="hint">Prometo que é rapidinho. ☺</div> -->
-        </div>
-      </div>
-    </section>
+      @media (min-width: 600px) {
+        h1 {
+          margin-top: 10px;
+        }
+        .panel {
+          padding: 26px 22px;
+        }
+      }
+      @media (max-height: 760px) {
+        :root {
+          --tree-scale: 0.88;
+        }
+        .sparkle-top {
+          font-size: 24px;
+        }
+        .envelope {
+          transform: scale(0.9);
+          margin: 4px auto 8px;
+        }
+        .envelope:hover {
+          transform: scale(0.9) translateY(-4px) rotate(-1deg);
+        }
+      }
+      @media (max-height: 640px) {
+        :root {
+          --tree-scale: 0.75;
+        }
+        h1 {
+          font-size: clamp(24px, 7vw, 34px);
+        }
+        .panel {
+          padding: 14px 16px;
+        }
+        .tree-tip {
+          margin-top: 2px;
+        }
+      }
+      @media (max-width: 380px) {
+        :root {
+          --tree-scale: 0.86;
+        }
+      }
+      @media (max-width: 380px) and (max-height: 740px) {
+        :root {
+          --tree-scale: 0.78;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="snow" id="snow"></div>
+    <main>
+      <header class="masthead">
+        <div class="kicker">um presente de Natal com todo carinho</div>
+        <h1>Para você,<br /><span style="color: #f2c879">meu amorcomzao</span> ❤️</h1>
+        <!-- <p class="subtitle">Tem uma surpresinha esperando por você. Não precisa de senha, só de um toquinho. 🎄</p> -->
+      </header>
 
-    <section class="stage" id="experience" aria-label="Árvore de Natal" aria-hidden="true">
-      <div class="panel">
-        <div class="kicker" style="color:#a65a4e">uma árvore cheia de carinho</div>
-        <h2 style="font-weight:normal;font-size:27px;margin:6px 0 0">Escolha um enfeite ✨</h2>
-        <p style="font-size:14px;margin:6px 0 0;color:#63776b">Cada bolinha guarda um recadinho.</p>
-        <div class="tree-area">
-          <div class="tree-wrap">
-            <div class="tree">
-              <div class="star">★</div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="trunk"></div>
-              <button class="ornament o1" data-note="0" data-icon="♥" data-color="#d9a84f" style="--i:0" aria-label="Abrir primeiro enfeite">♥</button>
-              <button class="ornament o2" data-note="1" data-icon="✦" data-color="#c85e63" style="--i:1" aria-label="Abrir segundo enfeite">✦</button>
-              <button class="ornament o3" data-note="2" data-icon="☺" data-color="#d9a84f" style="--i:2" aria-label="Abrir terceiro enfeite">☺</button>
-              <button class="ornament o4" data-note="3" data-icon="♥" data-color="#c85e63" style="--i:3" aria-label="Abrir quarto enfeite">♥</button>
-              <button class="ornament o5" data-note="4" data-icon="✧" data-color="#d9a84f" style="--i:4" aria-label="Abrir quinto enfeite">✧</button>
+      <div class="stage-stack" id="stageStack">
+        <section class="stage active" id="intro" aria-label="Carta de Natal">
+          <div class="panel">
+            <div class="envelope-wrap">
+              <div class="sparkle-top">✨</div>
+              <button class="envelope" id="openEnvelope" aria-label="Abrir o envelope"><span class="env-letter">♥</span><span class="env-base"></span><span class="env-fold"></span><span class="env-bottom"></span><span class="seal">♥</span></button>
+              <h2 style="font-weight: normal; font-size: 25px; margin: 4px 0 8px">Uma cartinha especial</h2>
+              <p style="font-size: 15px; line-height: 1.5; margin: 0 auto 18px; max-width: 390px">Preparei uma pequena árvore de Natal com alguns recadinhos. Clique nos enfeites para receber uma mensagem. ❤️</p>
+              <button class="primary" id="openButton">Abrir meu presente</button>
+              <!-- <div class="hint">Prometo que é rapidinho. ☺</div> -->
             </div>
           </div>
-          <!-- <div class="tree-tip">Toque nos cinco enfeites para abrir todos os recadinhos.</div> -->
-        </div>
-        <div class="counter" id="counter">0 de 5 recadinhos descobertos</div>
-        <button class="primary hidden" id="finishButton">Tem mais uma coisinha… 🎁</button>
+        </section>
+
+        <section class="stage" id="experience" aria-label="Árvore de Natal" aria-hidden="true">
+          <div class="panel">
+            <div class="kicker" style="color: #a65a4e">uma árvore cheia de carinho</div>
+            <h2 style="font-weight: normal; font-size: 27px; margin: 6px 0 0">Escolha um enfeite ✨</h2>
+            <p style="font-size: 14px; margin: 6px 0 0; color: #63776b">Cada bolinha guarda um recadinho.</p>
+            <div class="tree-area">
+              <div class="tree-wrap">
+                <div class="tree">
+                  <div class="star">★</div>
+                  <div class="tier t1"></div>
+                  <div class="tier t2"></div>
+                  <div class="tier t3"></div>
+                  <div class="trunk"></div>
+                  <button class="ornament o1" data-note="0" data-icon="♥" data-color="#d9a84f" data-img="imgs/1.png" style="--i: 0" aria-label="Abrir primeiro enfeite">♥</button>
+                  <button class="ornament o2" data-note="1" data-icon="✦" data-color="#c85e63" data-img="imgs/2.png" style="--i: 1" aria-label="Abrir segundo enfeite">✦</button>
+                  <button class="ornament o3" data-note="2" data-icon="☺" data-color="#d9a84f" data-img="imgs/3.png" style="--i: 2" aria-label="Abrir terceiro enfeite">☺</button>
+                  <button class="ornament o4" data-note="3" data-icon="♥" data-color="#c85e63" data-img="imgs/4.png" style="--i: 3" aria-label="Abrir quarto enfeite">♥</button>
+                  <button class="ornament o5" data-note="4" data-icon="✧" data-color="#d9a84f" data-img="imgs/5.png" style="--i: 4" aria-label="Abrir quinto enfeite">✧</button>
+                </div>
+              </div>
+              <!-- <div class="tree-tip">Toque nos cinco enfeites para abrir todos os recadinhos.</div> -->
+            </div>
+            <div class="counter" id="counter">0 de 5 recadinhos descobertos</div>
+            <button class="primary hidden" id="finishButton">Tem mais uma coisinha… 🎁</button>
+          </div>
+        </section>
+
+        <section class="stage" id="ending" aria-label="Mensagem de Natal" aria-hidden="true">
+          <div class="panel">
+            <div style="font-size: 36px; margin-bottom: 6px">🎄✨❤️</div>
+            <div class="kicker" style="color: #a65a4e">um último recadinho</div>
+            <h2 style="font-size: 28px; font-weight: normal; margin: 6px 0 16px">Feliz Natal, meu amorcomzao!</h2>
+            <img class="final-photo" src="imgs/final.jpg" alt="Uma foto especial para você" />
+            <div class="final-note">
+              <p>Meu amorcomzao ❤️</p>
+
+              <p>Quero que seu Natal seja muito lindo, cheio de amor, paz, carinho e momentos que façam seu coração ficar quentinho. ❤️</p>
+
+              <p>Que tudo aquilo que não nos fez bem fique para trás e seja renovado em coisas boas, bençãos para nossas vidas e abrindo espaço para tudo aquilo de bom que esta por vir.</p>
+
+              <p>Quero que saiba que tenho um carinho imenso por você e que sou muito feliz por ter sua presença na minha vida. Gosto das nossas conversas, das nossas brincadeiras, das nossas trocas e até dessas pequenas coisas do cotidiano que acabam se tornando especiais simplesmente porque são compartilhadas com você.</p>
+
+              <p>Que nossa relação continue leve, cheia de carinho, amor, cuidado, atenção e respeito, sempre evoluindo juntos e nos tornando nossa melhor versão para nós mesmos e um para o outro.</p>
+
+              <p>Que nunca te faltem motivos para que você use esse seu sorriso lindo que eu amo, sonhos para realizar, pessoas que façam bem ao seu coração e momentos que façam seus lindo olhos brilharem.</p>
+
+              <p>Trouxe esses recadinhos da arvore para te lembrar de tudo que você significa para mim e o quanto somos bons juntos. 🥰 </p>
+
+              <p>Você merece um mundo de coisas maravilhosas!</p>
+            </div>
+            <div class="signature">Te amo para sempre, do seu polvo 🐙<br />amorcomzinho ❤️</div>
+            <div style="font-size: 26px; margin-top: 18px">☃️ 🎁 ⭐</div>
+            <!-- <div class="scroll-cue hidden" id="scrollCue">deslize para ler até o fim ↓</div> -->
+          </div>
+        </section>
       </div>
-    </section>
 
-    <section class="stage" id="ending" aria-label="Mensagem de Natal" aria-hidden="true">
-      <div class="panel">
-        <div style="font-size:36px;margin-bottom:6px">🎄✨❤️</div>
-        <div class="kicker" style="color:#a65a4e">um último recadinho</div>
-        <h2 style="font-size:28px;font-weight:normal;margin:6px 0 16px">Feliz Natal, meu amorcomzao!</h2>
-        <div class="final-note">
-          <p>Espero que seu Natal seja cheio de amor, paz, carinho e momentos que façam seu coração ficar quentinho.</p>
-          <p>Quero que saiba que tenho um carinho imenso por você e sou muito feliz por ter sua presença na minha vida. Gosto das nossas conversas, das nossas brincadeiras e dessas pequenas coisas que ficam especiais simplesmente porque são compartilhadas com você.</p>
-          <p>Que nossa relação continue leve, cheia de carinho, cuidado, atenção e respeito, sempre encontrando novas maneiras de florescer.</p>
-          <p>Que nunca te faltem motivos para sorrir — especialmente esse sorriso lindo que eu amo —, sonhos para realizar e pessoas que façam bem ao seu coração.</p>
-          <p>Você merece um mundo de coisas maravilhosas! ❤️</p>
-        </div>
-        <div class="signature">Com carinho, Will 💜</div>
-        <div style="font-size:26px;margin-top:18px">☃️ 🎁 ⭐</div>
-        <div class="scroll-cue hidden" id="scrollCue">deslize para ler até o fim ↓</div>
+      <footer>Feito com carinho e amor, especialmente para você. ❤️</footer>
+    </main>
+
+    <div class="modal" id="noteModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="noteTag noteTitle" aria-describedby="noteText">
+        <button class="modal-close" id="closeModal" aria-label="Fechar recadinho">×</button>
+        <img class="note-photo" id="modalImg" src="" alt="" />
+        <div class="modal-icon" id="modalIcon">♥</div>
+        <h3 class="tag" id="noteTag"></h3>
+        <!-- <h3 id="noteTitle">um recadinho para você</h3> -->
+        <p id="noteText"></p>
+        <button class="primary" id="modalOk">Guardar recadinho 💌</button>
       </div>
-    </section>
-  </div>
+    </div>
 
-  <footer>Feito com carinho, especialmente para você. ❤️</footer>
-</main>
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Fechar imagem ampliada">×</button>
+      <div class="lightbox-inner" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+        <img class="lightbox-photo" id="lightboxImg" src="" alt="" />
+        <div class="lightbox-actions">
+          <button class="primary" id="saveFramed">Salvar com borda 💾</button>
+          <button class="small-btn lightbox-dismiss" id="lightboxDismiss">Fechar</button>
+        </div>
+        <p class="lightbox-msg hidden" id="lightboxMsg"></p>
+      </div>
+    </div>
 
-<div class="modal" id="noteModal" aria-hidden="true">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="noteTag noteTitle" aria-describedby="noteText">
-    <button class="modal-close" id="closeModal" aria-label="Fechar recadinho">×</button>
-    <div class="modal-icon" id="modalIcon">♥</div>
-    <div class="tag" id="noteTag"></div>
-    <h3 id="noteTitle">um recadinho para você</h3>
-    <p id="noteText"></p>
-    <button class="primary" id="modalOk">Guardar recadinho ❤️</button>
-  </div>
-</div>
+    <script>
+      const snow = document.getElementById("snow");
+      for (let i = 0; i < 34; i++) {
+        const f = document.createElement("i");
+        f.style.left = Math.random() * 100 + "%";
+        f.style.animationDuration = 7 + Math.random() * 10 + "s";
+        f.style.animationDelay = -Math.random() * 15 + "s";
+        f.style.opacity = 0.35 + Math.random() * 0.6;
+        f.style.width = f.style.height = 3 + Math.random() * 4 + "px";
+        snow.appendChild(f);
+      }
 
-<script>
-const snow=document.getElementById('snow');
-for(let i=0;i<34;i++){const f=document.createElement('i');f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.opacity=(.35+Math.random()*.6);f.style.width=f.style.height=(3+Math.random()*4)+'px';snow.appendChild(f)}
+      const stages = { intro: document.getElementById("intro"), experience: document.getElementById("experience"), ending: document.getElementById("ending") };
+      const openEnvelope = document.getElementById("openEnvelope"),
+        openButton = document.getElementById("openButton");
+      const finishButton = document.getElementById("finishButton"),
+        counter = document.getElementById("counter");
+      const modal = document.getElementById("noteModal"),
+        modalIcon = document.getElementById("modalIcon"),
+        modalImg = document.getElementById("modalImg");
+      const noteTag = document.getElementById("noteTag"),
+        noteText = document.getElementById("noteText");
+      const closeModal = document.getElementById("closeModal"),
+        modalOk = document.getElementById("modalOk");
+      const scrollCue = document.getElementById("scrollCue");
+      const lightbox = document.getElementById("lightbox"),
+        lightboxImg = document.getElementById("lightboxImg"),
+        lightboxMsg = document.getElementById("lightboxMsg");
+      const lightboxClose = document.getElementById("lightboxClose"),
+        lightboxDismiss = document.getElementById("lightboxDismiss"),
+        saveFramed = document.getElementById("saveFramed");
+      let framedSrc = "",
+        framedName = "imagem-com-borda.png",
+        lightboxOrigin = null;
+      let current = "intro",
+        busy = false,
+        lastOrnament = null;
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const stageDelay = reducedMotion ? 0 : 600;
 
-const stages={intro:document.getElementById('intro'),experience:document.getElementById('experience'),ending:document.getElementById('ending')};
-const openEnvelope=document.getElementById('openEnvelope'),openButton=document.getElementById('openButton');
-const finishButton=document.getElementById('finishButton'),counter=document.getElementById('counter');
-const modal=document.getElementById('noteModal'),modalIcon=document.getElementById('modalIcon');
-const noteTag=document.getElementById('noteTag'),noteText=document.getElementById('noteText');
-const closeModal=document.getElementById('closeModal'),modalOk=document.getElementById('modalOk');
-const scrollCue=document.getElementById('scrollCue');
-let current='intro',busy=false,lastOrnament=null;
-const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const stageDelay=reducedMotion?0:600;
+      function switchStage(name) {
+        if (name === current || busy) return;
+        busy = true;
+        const from = stages[current],
+          to = stages[name];
+        from.classList.add("leaving");
+        from.classList.remove("active");
+        from.setAttribute("aria-hidden", "true");
+        to.classList.remove("leaving");
+        to.classList.add("active");
+        to.setAttribute("aria-hidden", "false");
+        to.scrollTop = 0;
+        current = name;
+        if (name === "ending") requestAnimationFrame(updateScrollCue);
+        setTimeout(() => {
+          from.classList.remove("leaving");
+          busy = false;
+        }, stageDelay);
+      }
 
-function switchStage(name){
-  if(name===current||busy)return;
-  busy=true;
-  const from=stages[current],to=stages[name];
-  from.classList.add('leaving');
-  from.classList.remove('active');
-  from.setAttribute('aria-hidden','true');
-  to.classList.remove('leaving');
-  to.classList.add('active');
-  to.setAttribute('aria-hidden','false');
-  to.scrollTop=0;
-  current=name;
-  if(name==='ending')requestAnimationFrame(updateScrollCue);
-  setTimeout(()=>{from.classList.remove('leaving');busy=false},stageDelay);
-}
+      function openGift() {
+        if (busy || current !== "intro") return;
+        busy = true;
+        openEnvelope.classList.add("opening");
+        setTimeout(
+          () => {
+            busy = false;
+            switchStage("experience");
+          },
+          reducedMotion ? 0 : 760,
+        );
+      }
+      openButton.addEventListener("click", openGift);
+      openEnvelope.addEventListener("click", openGift);
 
-function openGift(){
-  if(busy||current!=='intro')return;
-  busy=true;
-  openEnvelope.classList.add('opening');
-  setTimeout(()=>{busy=false;switchStage('experience')},reducedMotion?0:760);
-}
-openButton.addEventListener('click',openGift);
-openEnvelope.addEventListener('click',openGift);
+      const notes = [
+        ["Um carinho", "Você tem um jeito muito seu de tornar as coisas mais simples especiais e eu admiro muito isso. 😘"],
+        ["Nossa sintonia", "Entre conversas e brincadeiras, nos conectamos e é muito bom ter alguém com quem podemos ser nós mesmos de forma leve. 🥰"],
+        ["Torcida sincera", "Que venham muitas conquistas, planos realizados e motivos para comemorar. Estarei sempre presente e torcendo para que coisas boas encontrem você! 🎅"],
+        ["Um desejo", "Que a vida nos reserve muitos momentos leves, risadas e lembranças bonitas para guardar com carinho e essa arvore ficar ainda mais cheia de recordações. 🌟"],
+        ["Abraço de polvo 🐙", "Que nossa conexão e proximidade sejam para sempre e que você nunca se canse do meu abraço e do meu amor. ❤️"],
+      ];
+      const found = new Set();
 
-const notes=[
-['Um carinho','Você tem um jeito muito seu de tornar especiais até as coisas mais simples. E eu gosto muito disso. ❤️'],
-['Nossa sintonia','Entre conversas, brincadeiras e pequenas descobertas, é muito bom encontrar alguém com quem a gente pode ser tão espontâneo.'],
-['Torcida sincera','Que venham muitas conquistas, planos realizados e motivos para comemorar. Estarei sempre torcendo para que coisas boas encontrem você!'],
-['Um desejo','Que a vida nos reserve muitos momentos leves, risadas inesperadas e lembranças bonitas para guardar com carinho.'],
-['Só porque sim','Você é uma pessoa muito especial para mim. Este enfeite não precisava de um motivo maior do que esse. 💛']
-];
-const found=new Set();
+      function openNote(btn) {
+        const n = Number(btn.dataset.note);
+        found.add(n);
+        btn.textContent = "✓";
+        btn.classList.add("found");
+        btn.setAttribute("aria-label", "Recadinho descoberto: " + notes[n][0]);
+        modalIcon.textContent = btn.dataset.icon;
+        modalIcon.style.background = btn.dataset.color;
+        modalImg.src = btn.dataset.img;
+        modalImg.alt = "Imagem do recadinho: " + notes[n][0];
+        noteTag.textContent = notes[n][0];
+        noteText.textContent = notes[n][1];
+        counter.textContent = found.size + " de 5 recadinhos descobertos";
+        if (found.size === 5) finishButton.classList.remove("hidden");
+        lastOrnament = btn;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        closeModal.focus();
+      }
+      function closeNote() {
+        if (!modal.classList.contains("open")) return;
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        if (lastOrnament) lastOrnament.focus();
+      }
+      document.querySelectorAll(".ornament").forEach((btn) => btn.addEventListener("click", () => openNote(btn)));
+      closeModal.addEventListener("click", closeNote);
+      modalOk.addEventListener("click", closeNote);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeNote();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (lightbox.classList.contains("open")) closeLightbox();
+        else closeNote();
+      });
 
-function openNote(btn){
-  const n=Number(btn.dataset.note);
-  found.add(n);
-  btn.textContent='✓';
-  btn.classList.add('found');
-  btn.setAttribute('aria-label','Recadinho descoberto: '+notes[n][0]);
-  modalIcon.textContent=btn.dataset.icon;
-  modalIcon.style.background=btn.dataset.color;
-  noteTag.textContent=notes[n][0];
-  noteText.textContent=notes[n][1];
-  counter.textContent=found.size+' de 5 recadinhos descobertos';
-  if(found.size===5)finishButton.classList.remove('hidden');
-  lastOrnament=btn;
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden','false');
-  closeModal.focus();
-}
-function closeNote(){
-  if(!modal.classList.contains('open'))return;
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden','true');
-  if(lastOrnament)lastOrnament.focus();
-}
-document.querySelectorAll('.ornament').forEach(btn=>btn.addEventListener('click',()=>openNote(btn)));
-closeModal.addEventListener('click',closeNote);
-modalOk.addEventListener('click',closeNote);
-modal.addEventListener('click',e=>{if(e.target===modal)closeNote()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNote()});
+      function updateScrollCue() {
+        if (!scrollCue) return;
+        const el = stages.ending;
+        const overflow = el.scrollHeight - el.clientHeight > 8;
+        scrollCue.classList.toggle("hidden", !overflow || el.scrollTop + el.clientHeight >= el.scrollHeight - 24);
+      }
+      stages.ending.addEventListener("scroll", updateScrollCue, { passive: true });
+      window.addEventListener("resize", () => {
+        if (current === "ending") updateScrollCue();
+      });
 
-function updateScrollCue(){
-  const el=stages.ending;
-  const overflow=el.scrollHeight-el.clientHeight>8;
-  scrollCue.classList.toggle('hidden',!overflow||el.scrollTop+el.clientHeight>=el.scrollHeight-24);
-}
-stages.ending.addEventListener('scroll',updateScrollCue,{passive:true});
-window.addEventListener('resize',()=>{if(current==='ending')updateScrollCue()});
+      finishButton.addEventListener("click", () => {
+        if (busy) return;
+        busy = true;
+        stages.experience.classList.add("celebrating");
+        setTimeout(
+          () => {
+            stages.experience.classList.remove("celebrating");
+            busy = false;
+            switchStage("ending");
+          },
+          reducedMotion ? 0 : 520,
+        );
+      });
 
-finishButton.addEventListener('click',()=>{
-  if(busy)return;
-  busy=true;
-  stages.experience.classList.add('celebrating');
-  setTimeout(()=>{stages.experience.classList.remove('celebrating');busy=false;switchStage('ending')},reducedMotion?0:520);
-});
-</script>
-</body>
+      /* Ampliar imagens e salvar com a borda natalina */
+      function openLightbox(img) {
+        framedSrc = img.src;
+        const file = (img.getAttribute("src") || "imagem").split("/").pop().split("?")[0];
+        framedName = file.replace(/\.[^.]+$/, "") + "-com-borda.png";
+        lightboxImg.src = framedSrc;
+        lightboxImg.alt = img.alt;
+        lightboxMsg.classList.add("hidden");
+        lightboxOrigin = img;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        lightboxClose.focus();
+      }
+      function closeLightbox() {
+        if (!lightbox.classList.contains("open")) return;
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        if (lightboxOrigin) lightboxOrigin.focus();
+      }
+      document.querySelectorAll(".note-photo, .final-photo").forEach((img) => {
+        img.setAttribute("title", "Clique para ampliar");
+        img.setAttribute("role", "button");
+        img.setAttribute("tabindex", "0");
+        img.addEventListener("click", () => openLightbox(img));
+        img.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(img);
+          }
+        });
+      });
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightboxDismiss.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      function showLightboxMsg(text) {
+        lightboxMsg.textContent = text;
+        lightboxMsg.classList.remove("hidden");
+      }
+      function loadImage(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = src;
+        });
+      }
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+      async function saveFramedImage() {
+        lightboxMsg.classList.add("hidden");
+        try {
+          const img = await loadImage(framedSrc);
+          const stripes = 7,
+            mat = 7,
+            ring = 2,
+            margin = 12,
+            radius = 16;
+          const bw = img.naturalWidth + 2 * (stripes + mat);
+          const bh = img.naturalHeight + 2 * (stripes + mat);
+          const x = ring + margin,
+            y = ring + margin;
+          const canvas = document.createElement("canvas");
+          canvas.width = bw + 2 * x;
+          canvas.height = bh + 2 * y;
+          const ctx = canvas.getContext("2d");
+
+          // Borda em losangos natalinos
+          ctx.save();
+          roundRectPath(ctx, x, y, bw, bh, radius);
+          ctx.clip();
+          ctx.fillStyle = "#fff8ec";
+          ctx.fillRect(x, y, bw, bh);
+          ctx.translate(x + bw / 2, y + bh / 2);
+          ctx.rotate(-Math.PI / 4);
+          const span = Math.hypot(bw, bh),
+            band = 9,
+            colors = ["#b94f54", "#fff8ec", "#32765a", "#fff8ec"];
+          for (let pos = -span, i = 0; pos < span; pos += band, i++) {
+            ctx.fillStyle = colors[i % colors.length];
+            ctx.fillRect(pos, -span, band, span * 2);
+          }
+          ctx.restore();
+
+          // Moldura creme e foto
+          ctx.fillStyle = "#fff8ec";
+          roundRectPath(ctx, x + stripes, y + stripes, bw - 2 * stripes, bh - 2 * stripes, radius - stripes);
+          ctx.fill();
+          ctx.drawImage(img, x + stripes + mat, y + stripes + mat, img.naturalWidth, img.naturalHeight);
+
+          // Contorno dourado
+          ctx.strokeStyle = "#f2c879";
+          ctx.lineWidth = ring;
+          roundRectPath(ctx, x - ring / 2, y - ring / 2, bw + ring, bh + ring, radius + ring / 2);
+          ctx.stroke();
+
+          const blob = canvas.toBlob ? await new Promise((r) => canvas.toBlob(r, "image/png")) : null;
+          const url = blob ? URL.createObjectURL(blob) : canvas.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = framedName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          if (blob) setTimeout(() => URL.revokeObjectURL(url), 10000);
+          showLightboxMsg("Salvo com a borda natalina! ❤️");
+        } catch (err) {
+          showLightboxMsg("Não foi possível salvar com a borda abrindo direto do computador. Abra o arquivo por um servidor local para habilitar o download. 💌");
+        }
+      }
+      saveFramed.addEventListener("click", saveFramedImage);
+    </script>
+  </body>
 </html>
