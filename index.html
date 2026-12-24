@@ -539,7 +539,10 @@
       .note-photo,
       .final-photo {
         cursor: zoom-in;
-        transition: transform 0.2s;
+        transition: transform 0.2s, opacity 0.25s;
+      }
+      .note-photo.loading {
+        opacity: 0;
       }
       .note-photo:hover,
       .final-photo:hover {
@@ -921,6 +924,24 @@
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const stageDelay = reducedMotion ? 0 : 600;
 
+      /* Precarrega todas as fotos para trocar de recadinho sem demora */
+      const imageCache = new Map();
+      function preloadImage(src) {
+        if (imageCache.has(src)) return imageCache.get(src);
+        const img = new Image();
+        img.decoding = "async";
+        const promise = new Promise((resolve) => {
+          img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => resolve(img));
+          img.onerror = () => resolve(null);
+        });
+        img.src = src;
+        imageCache.set(src, promise);
+        return promise;
+      }
+      document.querySelectorAll(".ornament").forEach((btn) => preloadImage(btn.dataset.img));
+      preloadImage("imgs/final.jpg");
+      let noteImageToken = 0;
+
       function switchStage(name) {
         if (name === current || busy) return;
         busy = true;
@@ -973,8 +994,15 @@
         btn.setAttribute("aria-label", "Recadinho descoberto: " + notes[n][0]);
         modalIcon.textContent = btn.dataset.icon;
         modalIcon.style.background = btn.dataset.color;
-        modalImg.src = btn.dataset.img;
-        modalImg.alt = "Imagem do recadinho: " + notes[n][0];
+        const src = btn.dataset.img;
+        const token = ++noteImageToken;
+        modalImg.classList.add("loading");
+        preloadImage(src).then(() => {
+          if (token !== noteImageToken) return;
+          modalImg.src = src;
+          modalImg.alt = "Imagem do recadinho: " + notes[n][0];
+          modalImg.classList.remove("loading");
+        });
         noteTag.textContent = notes[n][0];
         noteText.textContent = notes[n][1];
         counter.textContent = found.size + " de 5 recadinhos descobertos";
